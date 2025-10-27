@@ -1,0 +1,138 @@
+body {
+  font-family: "Arial", sans-serif;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.card-container {
+  perspective: 1000px;
+}
+
+.card {
+  width: 400px;
+  height: 300px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  cursor: pointer;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.front,
+.inside {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.front {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.inside {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: rgb(222, 29, 29);
+  transform: rotateY(180deg);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-size: 2em;
+}
+
+p {
+  font-size: 1.2em;
+  margin: 10px 0;
+}
+
+button {
+  background: #fff;
+  color: #f5576c;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #f0f0f0;
+}
+
+/* Animasi balon */
+.balloons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.balloon {
+  position: absolute;
+  width: 50px;
+  height: 70px;
+  background: radial-gradient(circle at 30% 30%, #ff6b6b, #4ecdc4);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: float 6s ease-in-out infinite;
+}
+
+.balloon:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+.balloon:nth-child(2) {
+  left: 20%;
+  animation-delay: 1s;
+  background: radial-gradient(circle at 30% 30%, #45b7d1, #96ceb4);
+}
+.balloon:nth-child(3) {
+  left: 30%;
+  animation-delay: 2s;
+}
+.balloon:nth-child(4) {
+  left: 40%;
+  animation-delay: 3s;
+  background: radial-gradient(circle at 30% 30%, #feca57, #ff9ff3);
+}
+.balloon:nth-child(5) {
+  left: 50%;
+  animation-delay: 4s;
+}
+.balloon:nth-child(6) {
+  left: 60%;
+  animation-delay: 5s;
+  background: radial-gradient(circle at 30% 30%, #48cae4, #023e8a);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(100vh) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-100px) rotate(180deg);
+  }
+}
